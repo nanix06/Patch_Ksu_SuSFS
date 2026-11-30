@@ -14,7 +14,7 @@
 #      struct selinux_policy / filename_trans_key incomplete type
 #      (API SELinux ~5.19+, trop récente pour ce noyau)
 #
-# Solution retenue : backslashxx/KernelSU est un fork de tiann/KernelSU
+# Solution retenue : midori01/KernelSU est un fork de tiann/KernelSU
 # activement maintenu pour compiler sur une large plage de noyaux
 # (3.0 à 5.4+, testé notamment sur 4.14) grâce à du code conditionnel
 # par version (LINUX_VERSION_CODE) dans sepolicy.c. On ne remplace QUE
@@ -31,7 +31,7 @@
 set -euo pipefail
 
 KSU_DIR="${1:-KernelSU}"
-SRC_BASE="https://raw.githubusercontent.com/backslashxx/KernelSU/master/kernel/selinux"
+SRC_BASE="https://raw.githubusercontent.com/midori01/KernelSU/tree/xx/kernel/selinux"
 
 for f in sepolicy.c; do
   TARGET="$KSU_DIR/kernel/selinux/$f"
@@ -44,7 +44,7 @@ for f in sepolicy.c; do
   echo "Sauvegarde de l'ancien $f en .orig ..."
   cp "$TARGET" "$TARGET.orig"
 
-  echo "Téléchargement de $f depuis backslashxx/KernelSU (compat multi-versions) ..."
+  echo "Téléchargement de $f depuis midori01/KernelSU (compat multi-versions) ..."
   curl -fsSL "$SRC_BASE/$f" -o "$TARGET.new"
 
   if [ ! -s "$TARGET.new" ]; then
