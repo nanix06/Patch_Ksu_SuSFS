@@ -31,7 +31,7 @@
 set -euo pipefail
 
 KSU_DIR="${1:-KernelSU}"
-SRC_BASE="https://raw.githubusercontent.com/midori01/KernelSU/tree/xx/kernel/selinux"
+SRC_BASE="https://raw.githubusercontent.com/midori01/KernelSU/xx/kernel/selinux"
 
 for f in sepolicy.c; do
   TARGET="$KSU_DIR/kernel/selinux/$f"
